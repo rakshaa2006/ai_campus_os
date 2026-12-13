@@ -1,47 +1,37 @@
 # AI Campus OS
 
-A role-based campus platform for students, faculty, and administrators. Its key differentiator is an AI assistant that answers questions **only from verified college documents** and shows source citations.
+A role-based engineering campus platform for students, faculty, and administrators. Its core differentiator is **Campus Intelligence**, an AI assistant that answers questions **only from approved college documents** and displays source citations.
 
-> **Status:** Early development. Nothing here is production-ready yet.
+> **Status:** Active development (Module 1 UI complete with mock data; Module 2 backend/identity in progress).
 
-## What it will do
+## Repository Structure
 
-- One connected platform with personalised views for students, faculty, and admins
-- Announcements, events, lost and found (CampusFind), and service requests
-- **Campus Intelligence:** an AI assistant that answers from approved college documents, cites its sources, and says "I don't know" when it cannot answer
-- A personalised "What did I miss today?" briefing
+- `.agent/rules/`: Workspace guidance and constraints for coding agents.
+- `docs/`: Product brief ([`FRONTEND_BRIEF.md`](docs/FRONTEND_BRIEF.md)), design tokens ([`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)), database schema ([`DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md)), and [`PROJECT_CONTEXT.md`](docs/PROJECT_CONTEXT.md).
+- `frontend/`: Next.js 16 (App Router, TypeScript, Tailwind CSS v4, shadcn/ui) web application.
+- `backend/`: PostgreSQL/Supabase SQL migrations, RLS security checks, and future Edge Functions.
 
-AI Campus OS is designed as a student-experience layer that works alongside existing college systems, not a replacement for them.
+## Getting Started
 
-## Tech stack
+### Frontend
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js, TypeScript, Tailwind CSS |
-| Backend | Supabase (PostgreSQL, Auth, Storage, Row Level Security) |
-| AI | Retrieval-Augmented Generation (RAG) |
-| Hosting | Vercel |
-| Mobile (later) | Expo / React Native |
+```powershell
+cd frontend
+copy .env.example .env.local
+# Fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in frontend/.env.local
+npm install
+npm run dev
+```
 
-## Roadmap
+Open `http://localhost:3000`.
 
-- [ ] Project setup and documentation
-- [ ] Design system
-- [ ] Database schema and Row Level Security
-- [ ] Authentication and roles (student, faculty, admin)
-- [ ] Core modules: announcements, events, CampusFind, service requests
-- [ ] Campus Intelligence (RAG with citations)
-- [ ] Notifications and PWA
-- [ ] Testing and deployment
-- [ ] Mobile app
+### Backend (Supabase & RLS Verification)
 
-## Getting started
-
-Setup instructions will be added once the project is scaffolded.
+See [`backend/README.md`](backend/README.md) for instructions on running `backend/supabase/migrations/20261208000000_profiles_and_roles.sql` and executing `backend/scripts/test-rls.mjs`.
 
 ## Security
 
-Never commit secrets. Environment variables belong in `.env.local`, which is ignored by Git.
+Never commit secrets or `.env.local` files. Public client env vars (`NEXT_PUBLIC_*`) rely on Supabase Row Level Security (`public.profiles` policies) for access control.
 
 ## Author
 
