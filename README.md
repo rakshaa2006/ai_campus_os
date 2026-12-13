@@ -2,8 +2,6 @@
 
 <div align="center">
 
-![AI Campus OS](frontend/public/media/ajiet-campus.png)
-
 ### One connected campus. One trusted answer.
 
 **AI Campus OS** is a role-aware campus platform for students, faculty, and administrators, with announcements, events, lost-and-found, service requests, moderation, notifications, and a document-grounded AI assistant.
