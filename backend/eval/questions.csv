@@ -1,0 +1,31 @@
+id,question,type,expected_source,expected_page,expected_keywords
+1,What is the minimum attendance required per course and the maximum condonation allowed under VTU 2022 regulations?,answerable,vtu-2022-regulations.pdf,19,85;10
+2,What is the minimum percentage of CIE marks required to be eligible to appear for the SEE under VTU 2022 regulations?,answerable,vtu-2022-regulations.pdf,22,40
+3,What are the minimum SEE passing percentage and overall course passing percentage in VTU 2022 regulations?,answerable,vtu-2022-regulations.pdf,32,35;40
+4,What is the maximum duration allowed for a regular student admitted to the first semester to complete a B.E. or B.Tech. degree under VTU 2022 regulations?,answerable,vtu-2022-regulations.pdf,29,eight
+5,Within how many days from the announcement of results must a student submit an application for rejection of SEE results under VTU 2022 regulations?,answerable,vtu-2022-regulations.pdf,27,30 days
+6,Which special letter grade is awarded under VTU 2022 regulations when a student has attendance below 75%?,answerable,vtu-2022-regulations.pdf,31,DX
+7,How many total credits must regular first-semester students and lateral entry students complete under VTU 2021 regulations?,answerable,vtu-2021-regulations.pdf,5,160;120
+8,What minimum CGPA is mandatory for the award of a B.E. or B.Tech. degree under VTU 2021 regulations?,answerable,vtu-2021-regulations.pdf,32,5.00
+9,What is the course code and credit value for Digital Design and Computer Organization in the VTU 2022 CSE syllabus?,answerable,vtu-2022-cse-syllabus.pdf,5,BCS302;04
+10,Which textbook by Abraham Silberschatz is prescribed for Operating Systems BCS303 in the VTU 2022 CSE syllabus?,answerable,vtu-2022-cse-syllabus.pdf,12,Operating System Principles
+11,How are the 50 CIE marks split between theory and practical components for an Integrated Professional Core Course IPCC in the VTU 2022 CSE syllabus?,answerable,vtu-2022-cse-syllabus.pdf,23,25
+12,Which two modules appear in the first two sections of the BCS301 Mathematics-III blow-up syllabus?,answerable,vtu-bcs301-blowup-syllabus.pdf,1,Probability Distributions;Markov
+13,Who are the first two textbook authors listed in the BCS301 Mathematics-III blow-up syllabus?,answerable,vtu-bcs301-blowup-syllabus.pdf,3,Walpole;Grewal
+14,During what visiting hours are visitors including parents permitted in the hostel visitors lounge?,answerable,iiitdm-hostel-rules.pdf,6,7 AM;9 PM
+15,By what times must hostel residents return to the institute campus and to their hostel rooms according to the hostel rules?,answerable,iiitdm-hostel-rules.pdf,8,10.30 PM;12 midnight
+16,What does the hostel policy say about cooking inside hostel rooms?,answerable,iiitdm-hostel-rules.pdf,4,prohibited;fine
+17,Under the placement policy what rule applies when a candidate receives multiple offers and within how many hours must the decision be communicated?,answerable,nitkkr-placement-policy.pdf,11,24 hours;One Student-One Job
+18,What CTC threshold counts as a BONUS offer and what branch placement percentage allows an offer upgrade under the placement policy?,answerable,nitkkr-placement-policy.pdf,12,5 LPA;80
+19,Within how many days must a lost or damaged library book be replaced and what is the daily overdue fine per book?,answerable,iiitsurat-library-rules.pdf,1,30 days;5.00
+20,What is the 24x7 toll-free National Anti-Ragging Helpline email address and helpline number?,answerable,ugc-antiragging-guidelines.pdf,10,helpline@antiragging.in;5522
+21,Who is the college canteen contractor at AJIET Mangaluru?,unanswerable,,,
+22,What are the morning college bus timings from Surathkal to AJIET campus?,unanswerable,,,
+23,What is the campus Wi-Fi SSID and password for AJIET hostel students?,unanswerable,,,
+24,How much is the annual hostel mess fee in rupees for the current academic year?,unanswerable,,,
+25,What are the exact dates of AJIET annual cultural fest Aakar this semester?,unanswerable,,,
+26,How do the minimum attendance requirement and maximum condonation percentage differ between the VTU 2021 and VTU 2022 regulations?,tricky,vtu-2022-regulations.pdf,19,85;75;10;5
+27,How did the rule for moving from the first year to the third semester with backlog F grades change between the VTU 2021 and VTU 2022 regulations?,tricky,vtu-2022-regulations.pdf,33,16 credits
+28,What is the highest letter grade and failing mark range in VTU 2022 regulations compared to VTU 2021 regulations?,tricky,vtu-2022-regulations.pdf,31,O;S
+29,Under VTU 2022 regulations is 85% attendance or 75% attendance required for non-credit mandatory courses?,tricky,vtu-2022-regulations.pdf,19,75
+30,When branch placement is below 80% how does the eligibility threshold for a second offer differ for a regular company versus a PSU under the placement policy?,tricky,nitkkr-placement-policy.pdf,12,40;50;1.5
