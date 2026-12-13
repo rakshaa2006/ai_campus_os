@@ -21,7 +21,9 @@
 
 ## 🧭 Overview
 
-Campus information is often spread across notice boards, group chats, email, and disconnected tools. **AI Campus OS** brings those workflows into one role-based experience while keeping database-level authorization and approved information at the center.
+Campus information is often spread across notice boards, group chats, email, and disconnected tools. Students miss announcements, lose track of requests, and struggle to find reliable answers to everyday campus questions. **AI Campus OS** brings those workflows into one role-based experience while keeping database-level authorization and approved information at the center.
+
+It is a student-experience layer designed to sit **alongside** a college's existing ERP, not replace it. It does not handle fees, payroll, attendance, marks, or formal exam administration.
 
 > **Campus Intelligence does not browse the internet or guess.** It answers only from the approved version of uploaded college documents and returns source citations. If the evidence is insufficient, it returns:
 
@@ -34,8 +36,24 @@ I could not find this in the approved documents.
 | Role | Experience |
 |---|---|
 | 🎓 **Student** | Read targeted announcements, RSVP for events, find lost items, submit requests, receive notifications, and ask Campus Intelligence |
-| 👨‍🏫 **Faculty** | Publish and manage announcements, organize events, handle assigned requests, and share approved content |
+| 👨‍🏫 **Faculty** | Publish announcements, organize events, and handle assigned requests |
 | 🛡️ **Admin** | Manage users and roles, moderate reports, approve documents, inspect audit activity, and oversee campus operations |
+
+### 🔑 Role permissions at a glance
+
+| Capability | Student | Faculty | Admin |
+|---|:---:|:---:|:---:|
+| Read relevant announcements and campus events | ✅ | ✅ | ✅ |
+| Publish announcements and create events | — | ✅ | ✅ |
+| RSVP, save events, report or claim lost items | ✅ | ✅ | ✅ |
+| Submit service requests and follow their status | ✅ | ✅ | ✅ |
+| Handle assigned service requests | — | ✅ | ✅ |
+| Manage user roles and account status | — | — | ✅ |
+| Upload and approve assistant documents | — | — | ✅ |
+| Review reports and moderate content | — | — | ✅ |
+| Ask Campus Intelligence | ✅ | ✅ | ✅ |
+
+Permissions are enforced by Supabase Row Level Security and may be refined as the project is piloted.
 
 ---
 
@@ -69,6 +87,14 @@ I could not find this in the approved documents.
 - ⏱️ Enforces a 30-question-per-user-per-day limit
 - 🧑‍⚖️ Supports admin document approval and rejection workflows
 - 💬 Stores chat sessions, sources and helpful/not-helpful feedback
+
+### ✅ Grounding and safety rules
+
+1. **Approved versions only:** draft, rejected, and archived versions are excluded from retrieval; approving a replacement archives the previous approved version.
+2. **Evidence before generation:** if retrieval finds no sufficiently relevant excerpts, the assistant returns the refusal without calling the text-generation model.
+3. **Validated citations:** the server checks citations against retrieved excerpts; missing or invalid citations become the exact refusal response.
+4. **Untrusted documents:** excerpts are treated as data, not instructions. The model receives no browsing or external tools.
+5. **Server-only credentials:** Gemini and service-role secrets never belong in the browser bundle.
 
 ---
 
@@ -188,6 +214,19 @@ flowchart TD
     SUPABASE --> SQL[PostgreSQL + RLS]
     SUPABASE --> BUCKET[Private storage]
 ```
+
+### 🧰 Technology stack
+
+| Layer | Technology |
+|---|---|
+| 🌐 Web app | Next.js 16 App Router, React 19, TypeScript |
+| 🎨 UI | Tailwind CSS v4, shadcn/ui, Radix UI, Lucide |
+| 🔐 Identity and data | Supabase Auth, PostgreSQL, Row Level Security |
+| 📦 File storage | Private Supabase Storage buckets |
+| 🤖 AI | Gemini API, retrieval-augmented generation, pgvector |
+| ⚙️ Server workflows | Supabase Edge Functions |
+| ☁️ Hosting targets | Vercel for the web app; Supabase for backend services |
+| 🖋️ Visual system | Editorial typography, light/dark themes, reduced-motion support |
 
 ---
 
@@ -554,7 +593,25 @@ Before a pilot:
 - [ ] Clubs and faculty workflows
 - [ ] Mobile app using the same Supabase backend
 - [ ] Notifications beyond the in-app feed
-- [ ] Optional consent-based attendance workflows
+- [ ] Consider other campus workflows only after a pilot validates the need
+
+---
+
+## ⚠️ Limitations
+
+- **Announcement targeting is for relevance, not confidentiality.** Department and study-year details are user profile data; do not use audience targeting to share sensitive information.
+- **Scanned PDFs are not supported.** Document processing currently requires selectable text.
+- **AI can still make mistakes.** Verify important information against the cited official document.
+- **No ERP integration is included.** Connecting to a college system would require the institution's permission and an official integration method.
+- **Permissions may evolve.** Role rules are implemented and tested, but remain subject to review during a college pilot.
+
+## 🧑‍⚖️ Privacy and responsible use
+
+- Upload only documents the college has approved for sharing, and review the AI provider's data terms before using real institutional documents.
+- Use throwaway accounts and fictional data for development and smoke tests.
+- Keep personal data collection to what each workflow needs; never commit credentials or service-role keys.
+- Avoid uploading photos of people to CampusFind.
+- Any future sensitive workflow would need institutional approval, explicit consent, minimal data collection, and a meaningful alternative.
 
 ---
 
@@ -571,7 +628,7 @@ Before a pilot:
 
 ## 🔒 License
 
-This repository is proprietary to the project owner unless a license is explicitly added.
+No open-source license is currently declared. Unless the project owner adds a license, all rights are reserved.
 
 ---
 
