@@ -1,0 +1,25 @@
+{
+  "name": "ai-campus-os-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rls": "node --env-file=../frontend/.env.local scripts/test-rls.mjs",
+    "test:announcements": "node --env-file=../frontend/.env.local scripts/test-announcements.mjs",
+    "test:events": "node --env-file=../frontend/.env.local scripts/test-events.mjs",
+    "test:requests": "node --env-file=../frontend/.env.local scripts/test-requests.mjs",
+    "test:campusfind": "node --env-file=../frontend/.env.local scripts/test-campusfind.mjs",
+    "test:notifications": "node --env-file=../frontend/.env.local scripts/test-notifications.mjs",
+    "test:dashboards": "node --env-file=../frontend/.env.local scripts/test-dashboards.mjs",
+    "test:moderation": "node --env-file=../frontend/.env.local scripts/test-moderation.mjs",
+    "test:assistant-db": "node --env-file=.env.local --env-file=../frontend/.env.local scripts/test-assistant-db.mjs",
+    "test:documents-flow": "node --env-file=../frontend/.env.local scripts/test-documents-flow.mjs",
+    "test:ask": "node --env-file=.env.local --env-file=../frontend/.env.local scripts/test-ask.mjs",
+    "eval:prod": "node --env-file=.env.local --env-file=../frontend/.env.local scripts/eval-production.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "unpdf": "^3.1.0"
+  }
+}
