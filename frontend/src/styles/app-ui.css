@@ -1,0 +1,117 @@
+/* Application shell refinements layered on the global register system in
+   globals.css. No palette overrides live here: the app, auth and marketing
+   surfaces all share one set of tokens. */
+
+.app-experience {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.app-experience :is(button, a, input, textarea, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Settings read as ruled document sections, not a stack of cards. */
+.app-experience .settings-section {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+}
+
+.app-experience .settings-section [data-slot="card-header"] {
+  padding: 1.5rem 0 0;
+}
+
+.app-experience .settings-section [data-slot="card-content"] {
+  padding: 1.25rem 0 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .app-experience .page-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* Campus module scroll anchors clear the sticky header. */
+.app-experience [aria-label="Announcements"],
+.app-experience [aria-label="Lost and found reports"] {
+  scroll-margin-top: 96px;
+}
+
+/* --- Campus Intelligence ------------------------------------------------- */
+
+.assistant-chat-shell {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.assistant-chat-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.assistant-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.assistant-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--success);
+}
+
+.assistant-chat-layout {
+  min-height: calc(100vh - 214px);
+}
+
+.assistant-history {
+  border-right: 1px solid var(--border);
+  padding-right: 18px;
+}
+
+.assistant-chat-layout > section {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.assistant-chat-layout [role="log"] {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@media (max-width: 1023px) {
+  .assistant-history {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--border);
+    padding: 18px 0 0;
+  }
+
+  .assistant-chat-layout > section,
+  .assistant-chat-layout {
+    min-height: 0;
+  }
+}
