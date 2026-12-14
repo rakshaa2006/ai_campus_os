@@ -353,10 +353,11 @@ Fill [`frontend/.env.local`](frontend/.env.example):
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable-or-anon-key>
+# Optional server-only key for /api/campusfind/visual-search image analysis
 GEMINI_API_KEY=<server-only-gemini-key>
 ```
 
-> `GEMINI_API_KEY` is included for local server/API use. Never expose it in browser code or `NEXT_PUBLIC_*` variables.
+> `GEMINI_API_KEY` here is optional and only used server-side by `/api/campusfind/visual-search` (if omitted, visual search falls back to filename/PDF/text heuristics). Campus Intelligence uses the `GEMINI_API_KEY` secret stored in Supabase Edge Functions. Never expose it in browser code or `NEXT_PUBLIC_*` variables.
 
 ### 3. Install and start the frontend
 
@@ -420,7 +421,7 @@ Keep service-role credentials outside Git and never place them in the frontend.
 | 🌐 Public | `/` |
 | 🔐 Authentication | `/login`, `/sign-up`, `/forgot-password`, `/reset-password` |
 | 🏠 Campus | `/dashboard` |
-| 📢 Announcements | `/announcements`, `/announcements/[id]`, `/announcements/new` |
+| 📢 Announcements | `/announcements`, `/announcements/[id]`, `/announcements/new`, `/announcements/[id]/edit` |
 | 📅 Events | `/events`, `/events/[id]`, `/events/new`, `/events/[id]/edit` |
 | 🧰 Requests | `/requests`, `/requests/[id]`, `/requests/new` |
 | 🔎 CampusFind | `/campusfind`, `/campusfind/[id]`, `/campusfind/new`, `/campusfind/[id]/edit` |
@@ -498,19 +499,17 @@ APP_ORIGIN
 ALLOWED_ORIGIN
 ```
 
-Deploy from the repository root with the Supabase CLI:
+`SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` are injected automatically for hosted Supabase Edge Functions. You must set `GEMINI_API_KEY`, `APP_ORIGIN`, and `ALLOWED_ORIGIN` (matching your deployed frontend origin with no trailing slash; otherwise browser requests fail CORS with `403`).
+
+Run Supabase CLI commands from `backend/` (where `supabase/config.jsonc` and `supabase/functions/` live), or pass `--workdir backend`:
 
 ```powershell
+cd backend
+supabase login
+supabase link --project-ref <project-ref>
+supabase secrets set GEMINI_API_KEY=<gemini-key> APP_ORIGIN=https://<your-app-domain> ALLOWED_ORIGIN=https://<your-app-domain>
 supabase functions deploy process-document
 supabase functions deploy ask
-```
-
-Set secrets using:
-
-```powershell
-supabase secrets set GEMINI_API_KEY=<gemini-key>
-supabase secrets set APP_ORIGIN=https://<your-app-domain>
-supabase secrets set ALLOWED_ORIGIN=https://<your-app-domain>
 ```
 
 > The Edge Functions verify JWTs and active user status. Never place `SUPABASE_SERVICE_ROLE_KEY` in the Next.js browser bundle.
@@ -552,21 +551,34 @@ ai_campus_os/
 
 | Component | Recommended target |
 |---|---|
-| 🌐 Web frontend | Vercel |
+| 🌐 Web frontend | Vercel (`Root Directory`: `frontend`) |
 | 🗄️ Database & Auth | Supabase |
-| ⚙️ AI and PDF functions | Supabase Edge Functions |
-| 📦 Files | Supabase Storage |
+| ⚙️ AI and PDF functions | Supabase Edge Functions (`backend/supabase/functions/`) |
+| 📦 Files | Supabase Storage (`documents`, `campusfind-photos`) |
 
-Before a pilot:
+### Production deployment steps
 
-- Apply every migration in order
-- Deploy and verify both Edge Functions
-- Configure restricted CORS origins
-- Rotate test credentials
-- Enable backups
-- Create a real admin and faculty account
-- Upload only documents explicitly approved for sharing
-- Run RLS and evaluation suites
+1. **Database & Storage (Supabase):**
+   - Create a Supabase project and apply every migration in `backend/supabase/migrations/` in filename order (`cd backend; supabase link --project-ref <project-ref>; supabase db push` or via the SQL Editor).
+   - Verify RLS is enabled on all tables, `extensions.vector` (`pgvector`) is installed, and private storage buckets `documents` (10 MB, PDF only) and `campusfind-photos` (5 MB, JPEG/PNG/WebP) exist.
+2. **Edge Functions & Secrets (Supabase):**
+   - From `backend/`, set `GEMINI_API_KEY`, `APP_ORIGIN`, and `ALLOWED_ORIGIN` (`supabase secrets set ...`), then deploy `process-document` and `ask` (`supabase functions deploy ...`).
+3. **Web Frontend (Vercel):**
+   - Verify `npm run lint` and `npm run build` succeed inside `frontend/`.
+   - Import the repository in Vercel with **Root Directory** set to `frontend` and **Build Command** `npm run build`.
+   - Configure these environment variables **before** building (`frontend/src/lib/supabase.ts` requires the Supabase variables at load time):
+     - `NEXT_PUBLIC_SUPABASE_URL`
+     - `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`)
+     - `GEMINI_API_KEY` *(optional, server-only — used by `/api/campusfind/visual-search` for CampusFind image analysis)*
+   - Never add `SUPABASE_SERVICE_ROLE_KEY` to Vercel/frontend environment variables.
+4. **Supabase Auth & Email:**
+   - In **Authentication → URL Configuration**, set **Site URL** to `https://<your-app-domain>` and add `https://<your-app-domain>/**` to **Redirect URLs** (covering `/login` confirmation and `/reset-password` recovery redirects).
+   - Configure custom SMTP for production email volume.
+5. **Bootstrap Admin & Approved Documents:**
+   - Sign up or create the initial admin user, promote them in the SQL Editor (`update public.profiles set role = 'admin' where email = '<admin-email>';`), then upload and approve official text-based PDFs under `/documents`.
+6. **Pre-Pilot Verification:**
+   - Run the backend RLS/module smoke tests and `npm run eval:prod` against the deployed backend using throwaway test accounts.
+   - Clean up test accounts/data, rotate any temporary credentials, and confirm Supabase database backups are enabled.
 
 ---
 
