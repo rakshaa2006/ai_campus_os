@@ -17,6 +17,12 @@ export function toFriendlyAuthError(
     return "Password must meet the minimum length and security requirements.";
   }
   if (
+    msg.includes("email") &&
+    (msg.includes("invalid") || msg.includes("validate") || msg.includes("format"))
+  ) {
+    return "Please enter a valid email address.";
+  }
+  if (
     msg.includes("expired") ||
     msg.includes("invalid") ||
     msg.includes("session") ||
