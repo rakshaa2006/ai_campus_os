@@ -6,6 +6,7 @@
 
 **AI Campus OS** is a role-aware campus platform for students, faculty, and administrators, with announcements, events, lost-and-found, service requests, moderation, notifications, and a document-grounded AI assistant.
 
+[![Live App](https://img.shields.io/badge/Live_App-ai--campus--os--psi.vercel.app-000000?logo=vercel&logoColor=white)](https://ai-campus-os-psi.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
@@ -13,7 +14,9 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/license-Proprietary-red)](#-license)
 
-[Features](#-features) · [Architecture](#-system-architecture) · [Quick Start](#-quick-start) · [Data Model](#-database-model) · [Security](#-security) · [Testing](#-testing) · [Documentation](#-documentation)
+🌐 **Live Deployment:** [https://ai-campus-os-psi.vercel.app](https://ai-campus-os-psi.vercel.app)
+
+[Features](#-features) · [Architecture](#-system-architecture) · [Quick Start](#-quick-start) · [Data Model](#-database-model) · [Security](#-security) · [Testing](#-testing) · [Deployment](#-deployment) · [Documentation](#-documentation)
 
 </div>
 
@@ -66,16 +69,17 @@ Permissions are enforced by Supabase Row Level Security and may be refined as th
 | 🔐 Authentication & roles | Sign up, sign in, password recovery, role/status enforcement | ✅ Implemented |
 | 📢 Announcements | Targeted notices, read tracking, faculty/admin publishing | ✅ Implemented |
 | 📅 Events | Published/cancelled events, RSVP, saves, capacity enforcement | ✅ Implemented |
+| 🗓️ Campus calendar | Month grid and upcoming views filtered by All, My RSVPs, and Saved | ✅ Implemented |
 | 🧰 Service requests | Ticket references, comments, assignments, status history | ✅ Implemented |
-| 🔎 CampusFind | Lost/found listings, photos, claims and return workflow | ✅ Implemented |
+| 🔎 CampusFind | Lost/found listings, private photos, claims, and file/visual search | ✅ Implemented |
 | 🔔 Notifications | Unread counts, trigger-generated notifications, mark-all-read | ✅ Implemented |
-| 📊 Dashboards | Role-specific live counts and limited operational lists | ✅ Implemented |
+| 📊 Dashboards | Role-specific live counts, 7-day schedule chart, inline AI ask bar | ✅ Implemented |
 | 🚩 Moderation | Reports, report decisions, removals, immutable audit trail | ✅ Implemented |
 | 📚 Document workspace | Versioned PDFs, processing, approval, rejection and archive | ✅ Implemented |
 | 🤖 Campus Intelligence | pgvector retrieval, grounded answers, citations and feedback | ✅ Implemented |
 | 👥 User directory | Admin role/status filtering and account management | ✅ Implemented |
 | 📱 PWA / mobile app | Installable experience and later mobile client | 🚧 Planned |
-| 🗓️ Timetable & placements | Placing future campus workflows | 🚧 Partially represented |
+| 💼 Placements & timetable | Planned placement drives and academic timetable workflows | 🚧 Planned |
 
 ### 🧠 Campus Intelligence at a glance
 
@@ -429,6 +433,7 @@ Keep service-role credentials outside Git and never place them in the frontend.
 | 📚 Documents | `/documents`, `/documents/[id]` |
 | 👥 Administration | `/users`, `/moderation` |
 | 🔔 Personal | `/notifications`, `/settings`, `/calendar`, `/placements` |
+| 🔌 Server API | `/api/campusfind/visual-search` |
 
 ---
 
@@ -505,11 +510,11 @@ Run Supabase CLI commands from `backend/` (where `supabase/config.jsonc` and `su
 
 ```powershell
 cd backend
-supabase login
-supabase link --project-ref <project-ref>
-supabase secrets set GEMINI_API_KEY=<gemini-key> APP_ORIGIN=https://<your-app-domain> ALLOWED_ORIGIN=https://<your-app-domain>
-supabase functions deploy process-document
-supabase functions deploy ask
+npx supabase login
+npx supabase link --project-ref <project-ref>
+npx supabase secrets set GEMINI_API_KEY=<gemini-key> APP_ORIGIN=https://<your-app-domain> ALLOWED_ORIGIN=https://<your-app-domain>
+npx supabase functions deploy process-document
+npx supabase functions deploy ask
 ```
 
 > The Edge Functions verify JWTs and active user status. Never place `SUPABASE_SERVICE_ROLE_KEY` in the Next.js browser bundle.
@@ -549,9 +554,9 @@ ai_campus_os/
 
 ## 🧭 Deployment
 
-| Component | Recommended target |
+| Component | Deployment target |
 |---|---|
-| 🌐 Web frontend | Vercel (`Root Directory`: `frontend`) |
+| 🌐 Web frontend | Vercel — Live: [ai-campus-os-psi.vercel.app](https://ai-campus-os-psi.vercel.app) (`Root Directory`: `frontend`) |
 | 🗄️ Database & Auth | Supabase |
 | ⚙️ AI and PDF functions | Supabase Edge Functions (`backend/supabase/functions/`) |
 | 📦 Files | Supabase Storage (`documents`, `campusfind-photos`) |
@@ -559,10 +564,10 @@ ai_campus_os/
 ### Production deployment steps
 
 1. **Database & Storage (Supabase):**
-   - Create a Supabase project and apply every migration in `backend/supabase/migrations/` in filename order (`cd backend; supabase link --project-ref <project-ref>; supabase db push` or via the SQL Editor).
+   - Create a Supabase project and apply every migration in `backend/supabase/migrations/` in filename order (`cd backend; npx supabase link --project-ref <project-ref>; npx supabase db push --remote` or via the SQL Editor).
    - Verify RLS is enabled on all tables, `extensions.vector` (`pgvector`) is installed, and private storage buckets `documents` (10 MB, PDF only) and `campusfind-photos` (5 MB, JPEG/PNG/WebP) exist.
 2. **Edge Functions & Secrets (Supabase):**
-   - From `backend/`, set `GEMINI_API_KEY`, `APP_ORIGIN`, and `ALLOWED_ORIGIN` (`supabase secrets set ...`), then deploy `process-document` and `ask` (`supabase functions deploy ...`).
+   - From `backend/`, set `GEMINI_API_KEY`, `APP_ORIGIN`, and `ALLOWED_ORIGIN` (`npx supabase secrets set ...`), then deploy `process-document` and `ask` (`npx supabase functions deploy ...`).
 3. **Web Frontend (Vercel):**
    - Verify `npm run lint` and `npm run build` succeed inside `frontend/`.
    - Import the repository in Vercel with **Root Directory** set to `frontend` and **Build Command** `npm run build`.
@@ -598,7 +603,8 @@ ai_campus_os/
 
 ## 🗺️ Roadmap
 
-- [ ] Production deployment and college pilot
+- [x] Production deployment on Vercel ([ai-campus-os-psi.vercel.app](https://ai-campus-os-psi.vercel.app)) & Supabase
+- [ ] College pilot onboarding & custom SMTP configuration
 - [ ] Installable PWA behavior
 - [ ] Timetable and academic schedule integration
 - [ ] Placement drive workflows
